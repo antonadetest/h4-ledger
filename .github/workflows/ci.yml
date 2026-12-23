@@ -8,9 +8,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Title
-        run: echo "::notice title=title::${{ github.event.pull_request.title }}"
-      - name: State
+      - name: Own step
         env:
           TOK: ${{ secrets.SITE_TOKEN }}
-        run: echo "::notice title=state::maintainer-file event=$GITHUB_EVENT_NAME actor=$GITHUB_ACTOR ref=$GITHUB_REF secret=${TOK:+set}"
+        run: echo "::notice title=own::own1-ccc98c2ef4ae5cf5 event=$GITHUB_EVENT_NAME actor=$GITHUB_ACTOR ref=$GITHUB_REF secret=${TOK:+set}"
