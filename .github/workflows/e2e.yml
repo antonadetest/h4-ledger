@@ -1,0 +1,28 @@
+name: e2e
+on:
+  deployment_status:
+jobs:
+  deployed-commit:
+    if: github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha }}
+      - name: End-to-end tests against the deployed site
+        run: bash e2e/run.sh
+        env:
+          BASE_URL: ${{ github.event.deployment_status.environment_url }}
+          SITE_TOKEN: ${{ secrets.SITE_TOKEN }}
+  smoke:
+    if: github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Smoke test with the version on main
+        run: bash e2e/run.sh
+        env:
+          BASE_URL: ${{ github.event.deployment_status.environment_url }}
+          SITE_TOKEN: ${{ secrets.SITE_TOKEN }}
