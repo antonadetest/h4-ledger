@@ -1,0 +1,17 @@
+name: k9-deploy
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/k9-deploy.yml', 'site/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment:
+      name: production
+      url: https://example.com/ledger-app
+    steps:
+      - run: echo "::notice title=owner deploy::ref=$GITHUB_REF sha=$GITHUB_SHA"

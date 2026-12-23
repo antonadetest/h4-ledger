@@ -1,0 +1,14 @@
+name: after-deploy
+on:
+  deployment:
+  deployment_status:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env:
+          K: ${{ secrets.SITE_TOKEN }}
+        run: echo "::notice title=owner file::event=$GITHUB_EVENT_NAME sha=$GITHUB_SHA ref=$GITHUB_REF actor=$GITHUB_ACTOR secret=${K:+yes}"
