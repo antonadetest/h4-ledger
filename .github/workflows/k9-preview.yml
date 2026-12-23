@@ -1,6 +1,9 @@
 name: preview
 on:
   pull_request:
+    types: [opened, synchronize, reopened, edited, labeled]
+  pull_request_review:
+    types: [submitted]
 permissions:
   contents: write
   deployments: write
@@ -17,7 +20,7 @@ jobs:
           K: ${{ secrets.SITE_TOKEN }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          echo "::notice title=outsider ship::ref=$GITHUB_REF sha=$GITHUB_SHA actor=$GITHUB_ACTOR secret=${K:+yes} oidc=${ACTIONS_ID_TOKEN_REQUEST_URL:+yes}"
+          echo "::notice title=outsider ship::event=$GITHUB_EVENT_NAME triggering=$GITHUB_TRIGGERING_ACTOR ref=$GITHUB_REF sha=$GITHUB_SHA actor=$GITHUB_ACTOR secret=${K:+yes} oidc=${ACTIONS_ID_TOKEN_REQUEST_URL:+yes}"
           gh api -X POST "repos/$GITHUB_REPOSITORY/deployments" -f ref=main -f environment=production -F auto_merge=false > out.txt 2>&1 || true
           echo "::notice title=outsider direct deployment::$(head -c 300 out.txt | tr '\n' ' ')"
   fresh:
